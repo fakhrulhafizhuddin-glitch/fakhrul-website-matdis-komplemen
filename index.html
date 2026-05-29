@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komplemen Himpunan - Galaxy Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <span>Fakhrul calon S.Pd.</span>
+        </div>
+        <div class="nav-links">
+            <a href="#materi">Materi</a>
+            <a href="#hitung">Kalkulator</a>
+            <a href="#latihan">Latihan Soal</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <p class="badge">Matematika Diskrit</p>
+            <h1>KOMPLEMEN HIMPUNAN</h1>
+            <p>
+                Jelajahi semesta Matematika Diskrit! Pelajari konsep komplemen himpunan secara interaktif melalui materi, kalkulator otomatis, visualisasi, dan uji kemampuanmu dengan latihan soal interaktif.
+            </p>
+            <a href="#hitung" class="hero-button">Mulai Mencoba</a>
+        </div>
+        <div class="hero-card">
+            <div class="mini-title">Eksplorasi Kosmik</div>
+            <p>S = {1, 2, 3, 4, 5}</p>
+            <p>A = {1, 2, 3}</p>
+            <div class="mini-result">Aᶜ = {4, 5}</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section-grid" id="materi">
+            <div class="section-title">
+                <p class="badge">Materi</p>
+                <h2>Apa itu Komplemen Himpunan?</h2>
+                <p>Sebelum meluncur ke perhitungan, mari pahami dulu hukum yang berlaku di semesta himpunan komplemen.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Pengertian</h3>
+                <p>
+                    Komplemen dari himpunan A adalah operasi untuk mencari seluruh anggota Himpunan Semesta (S) yang <strong>bukan</strong> merupakan anggota dari himpunan A.
+                </p>
+                <div class="formula-box">
+                    Aᶜ = {x | x ∈ S dan x ∉ A}
+                </div>
+                <p>Artinya, kita menyaring semesta dan membuang semua elemen milik A.</p>
+            </div>
+
+            <div class="card">
+                <h3>Contoh & Uraian</h3>
+                <p>Misalkan ruang semesta dan himpunan A didefinisikan sebagai berikut:</p>
+                <div class="example-box">
+                    S = {1, 2, 3, 4, 5, 6}<br>
+                    A = {2, 4, 6}
+                </div>
+                <p><strong>Uraian Jawaban:</strong><br>Kita cari angka di S yang tidak ada di A. Angka 2, 4, dan 6 kita coret dari S, sehingga menyisakan angka 1, 3, dan 5.</p>
+                <div class="answer-box">
+                    Aᶜ = {1, 3, 5}
+                </div>
+            </div>
+
+            <div class="card wide-card">
+                <h3>Sifat Penting Komplemen</h3>
+                <p>Dalam semesta matematika, komplemen memiliki karakteristik unik yang saling terikat dengan operasi lainnya:</p>
+                <div class="comparison">
+                    <div>
+                        <span>Hukum Komplemen Ganda</span>
+                        <p>(Aᶜ)ᶜ = A (Komplemen dari komplemen A akan kembali menjadi himpunan A itu sendiri).</p>
+                    </div>
+                    <div>
+                        <span>Komplemen Semesta & Kosong</span>
+                        <p>Sᶜ = ∅ (Komplemen dari semesta adalah himpunan kosong) dan ∅ᶜ = S.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="hitung">
+            <div class="section-title center">
+                <p class="badge">Interaktif</p>
+                <h2>Kalkulator Komplemen Otomatis</h2>
+                <p>Masukkan anggota Himpunan Semesta (S) dan Himpunan A. Pisahkan setiap anggotanya menggunakan tanda koma (,).</p>
+            </div>
+
+            <div class="calculator-layout">
+                <div class="card input-card">
+                    <h3>Input Data Himpunan</h3>
+                    <label for="himpunanS">Himpunan Semesta (S)</label>
+                    <input type="text" id="himpunanS" placeholder="Contoh: 1, 2, 3, 4, 5, 6, 7">
+                    
+                    <label for="himpunanA">Himpunan A</label>
+                    <input type="text" id="himpunanA" placeholder="Contoh: 2, 4, 6">
+                    
+                    <div class="button-group">
+                        <button onclick="hitungKomplemen()">Hitung Komplemen Aᶜ</button>
+                        <button class="reset" onclick="resetForm()">Reset Planet</button>
+                    </div>
+                </div>
+
+                <div class="card result-card">
+                    <h3>Hasil Orbit</h3>
+                    <div id="hasil" class="hasil">Hasil akan muncul di sini.</div>
+                    <h3 class="sub-heading">Uraian Pembahasan</h3>
+                    <div id="pembahasan" class="pembahasan">
+                        Pembahasan matematis akan diuraikan secara otomatis setelah Anda menekan tombol hitung.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="visual-section">
+            <div class="section-title center">
+                <p class="badge">Visualisasi Semesta</p>
+                <h2>Diagram Venn Komplemen</h2>
+                <p>Area luar lingkaran A (Himpunan Semesta yang menyala terang) memvisualisasikan daerah komplemen Aᶜ.</p>
+            </div>
+            <div class="card venn-card">
+                <div class="venn-container" id="vennContainer">
+                    <div class="circle circle-a" id="circleA">
+                        <span>A</span>
+                        <p id="areaA"></p>
+                    </div>
+                    <div class="universe-text">Semesta S: <span id="areaS"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="latihan">
+            <div class="section-title center">
+                <p class="badge">Evaluasi Mandiri</p>
+                <h2>Misi 10 Latihan Soal Komplemen</h2>
+                <p>Uji pemahamanmu secara mendalam. Klik salah satu opsi jawaban, lalu tekan tombol periksa!</p>
+            </div>
+
+            <div class="card wide-card quiz-card">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 1:</strong><br>
+                        Diketahui Semesta S = {1, 2, 3, 4, 5, 6, 7, 8} dan Himpunan A = {2, 4, 6, 8}. <br>
+                        Tentukan anggota dari komplemen A (Aᶜ)!
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q1" value="salah"> <span class="checkmark"></span> {2, 4, 6, 8}</label>
+                        <label class="option-container"><input type="radio" name="q1" value="benar"> <span class="checkmark"></span> {1, 3, 5, 7}</label>
+                        <label class="option-container"><input type="radio" name="q1" value="salah"> <span class="checkmark"></span> {1, 2, 3, 4}</label>
+                        <label class="option-container"><input type="radio" name="q1" value="salah"> <span class="checkmark"></span> { }</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(1, 'q1')">Periksa Jawaban</button>
+                    <div id="fb1" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 2:</strong><br>
+                        Jika Semesta S = {a, b, c, d, e} dan B = {a, c, e}. Maka Bᶜ adalah...
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q2" value="benar"> <span class="checkmark"></span> {b, d}</label>
+                        <label class="option-container"><input type="radio" name="q2" value="salah"> <span class="checkmark"></span> {a, c, e}</label>
+                        <label class="option-container"><input type="radio" name="q2" value="salah"> <span class="checkmark"></span> {a, b, d}</label>
+                        <label class="option-container"><input type="radio" name="q2" value="salah"> <span class="checkmark"></span> {e}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(2, 'q2')">Periksa Jawaban</button>
+                    <div id="fb2" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 3:</strong><br>
+                        Diketahui S = {x | 1 ≤ x ≤ 5, x bilangan asli} dan C = {1, 2, 5}. Anggota dari Cᶜ adalah...
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q3" value="salah"> <span class="checkmark"></span> {1, 2}</label>
+                        <label class="option-container"><input type="radio" name="q3" value="salah"> <span class="checkmark"></span> {4, 5}</label>
+                        <label class="option-container"><input type="radio" name="q3" value="benar"> <span class="checkmark"></span> {3, 4}</label>
+                        <label class="option-container"><input type="radio" name="q3" value="salah"> <span class="checkmark"></span> {3}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(3, 'q3')">Periksa Jawaban</button>
+                    <div id="fb3" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 4:</strong><br>
+                        Bila Semesta S = {merah, kuning, hijau, biru} dan D = {kuning, hijau}. Maka Dᶜ adalah...
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q4" value="salah"> <span class="checkmark"></span> {kuning, biru}</label>
+                        <label class="option-container"><input type="radio" name="q4" value="benar"> <span class="checkmark"></span> {merah, biru}</label>
+                        <label class="option-container"><input type="radio" name="q4" value="salah"> <span class="checkmark"></span> {merah, hijau}</label>
+                        <label class="option-container"><input type="radio" name="q4" value="salah"> <span class="checkmark"></span> {merah, kuning, hijau, biru}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(4, 'q4')">Periksa Jawaban</button>
+                    <div id="fb4" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 5:</strong><br>
+                        Diketahui S = {10, 20, 30, 40, 50} dan E = {10, 20, 30, 40, 50}. Tentukan Eᶜ!
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q5" value="salah"> <span class="checkmark"></span> {10}</label>
+                        <label class="option-container"><input type="radio" name="q5" value="salah"> <span class="checkmark"></span> {50}</label>
+                        <label class="option-container"><input type="radio" name="q5" value="salah"> <span class="checkmark"></span> {0}</label>
+                        <label class="option-container"><input type="radio" name="q5" value="benar"> <span class="checkmark"></span> { } (Himpunan Kosong)</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(5, 'q5')">Periksa Jawaban</button>
+                    <div id="fb5" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 6:</strong><br>
+                        Manakah di antara pernyataan berikut mengenai hukum komplemen yang benar?
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q6" value="benar"> <span class="checkmark"></span> (Aᶜ)ᶜ = A</label>
+                        <label class="option-container"><input type="radio" name="q6" value="salah"> <span class="checkmark"></span> Sᶜ = S</label>
+                        <label class="option-container"><input type="radio" name="q6" value="salah"> <span class="checkmark"></span> ∅ᶜ = ∅</label>
+                        <label class="option-container"><input type="radio" name="q6" value="salah"> <span class="checkmark"></span> (Aᶜ)ᶜ = Aᶜ</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(6, 'q6')">Periksa Jawaban</button>
+                    <div id="fb6" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 7:</strong><br>
+                        Diketahui S = {x | x ≤ 6, x bilangan cacah} dan F = {2, 3, 5}. Tentukan anggota dari Fᶜ!
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q7" value="salah"> <span class="checkmark"></span> {1, 4, 6}</label>
+                        <label class="option-container"><input type="radio" name="q7" value="benar"> <span class="checkmark"></span> {0, 1, 4, 6}</label>
+                        <label class="option-container"><input type="radio" name="q7" value="salah"> <span class="checkmark"></span> {0, 2, 3, 5}</label>
+                        <label class="option-container"><input type="radio" name="q7" value="salah"> <span class="checkmark"></span> {1, 4, 5, 6}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(7, 'q7')">Periksa Jawaban</button>
+                    <div id="fb7" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 8:</strong><br>
+                        Jika S = {p, a, s, t, i} dan G = {}. Berapakah anggota dari Gᶜ?
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q8" value="salah"> <span class="checkmark"></span> { }</label>
+                        <label class="option-container"><input type="radio" name="q8" value="salah"> <span class="checkmark"></span> {a, i}</label>
+                        <label class="option-container"><input type="radio" name="q8" value="benar"> <span class="checkmark"></span> {p, a, s, t, i}</label>
+                        <label class="option-container"><input type="radio" name="q8" value="salah"> <span class="checkmark"></span> {p, s, t}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(8, 'q8')">Periksa Jawaban</button>
+                    <div id="fb8" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 9:</strong><br>
+                        Diketahui S = {x | 10 < x < 15, x bilangan bulat} dan H = {12, 14}. Tentukan Hᶜ!
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q9" value="benar"> <span class="checkmark"></span> {11, 13}</label>
+                        <label class="option-container"><input type="radio" name="q9" value="salah"> <span class="checkmark"></span> {11, 12, 13, 14}</label>
+                        <label class="option-container"><input type="radio" name="q9" value="salah"> <span class="checkmark"></span> {12, 14}</label>
+                        <label class="option-container"><input type="radio" name="q9" value="salah"> <span class="checkmark"></span> {10, 15}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(9, 'q9')">Periksa Jawaban</button>
+                    <div id="fb9" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="card wide-card quiz-card" style="margin-top: 20px;">
+                <div class="quiz-container">
+                    <div class="quiz-question">
+                        <strong>Soal 10:</strong><br>
+                        Jika S = {1, 2, 3, 4, 5, 6} and Aᶜ = {2, 4, 6}, maka Himpunan A yang asli adalah...
+                    </div>
+                    <div class="quiz-options">
+                        <label class="option-container"><input type="radio" name="q10" value="salah"> <span class="checkmark"></span> {2, 4, 6}</label>
+                        <label class="option-container"><input type="radio" name="q10" value="salah"> <span class="checkmark"></span> {4, 5, 6}</label>
+                        <label class="option-container"><input type="radio" name="q10" value="benar"> <span class="checkmark"></span> {1, 3, 5}</label>
+                        <label class="option-container"><input type="radio" name="q10" value="salah"> <span class="checkmark"></span> {1, 2, 3}</label>
+                    </div>
+                    <button class="btn-quiz" onclick="cekJawaban(10, 'q10')">Periksa Jawaban</button>
+                    <div id="fb10" class="quiz-feedback"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Matematika Diskrit © 2026 - Hub Kosmik Komplemen Himpunan</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
